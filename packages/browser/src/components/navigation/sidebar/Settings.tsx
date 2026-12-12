@@ -1,0 +1,31 @@
+import { cn, IconButton, ToolTip } from '@stump/components'
+import { Settings } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router'
+
+import { usePaths } from '@/paths'
+
+export default function SettingsButton() {
+	const navigate = useNavigate()
+	const location = useLocation()
+	const paths = usePaths()
+
+	const isActive = location.pathname.startsWith(paths.settings())
+
+	return (
+		<ToolTip content="Go to settings" align="end">
+			<IconButton
+				variant="ghost"
+				className={cn(
+					'p-1.5 border border-transparent text-foreground',
+					isActive
+						? 'border-edge-subtle/50 bg-sidebar-surface hover:bg-sidebar-surface'
+						: 'hover:border-edge-subtle/50 hover:bg-sidebar-surface/70',
+				)}
+				pressEffect={false}
+				onClick={() => navigate(paths.settings())}
+			>
+				<Settings className="h-4 w-4 -scale-x-[1] transform" />
+			</IconButton>
+		</ToolTip>
+	)
+}

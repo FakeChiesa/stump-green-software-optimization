@@ -1,0 +1,14 @@
+stump_library_scan_job_bench:
+  tags: [energy4]
+  variables:
+    GIT_LFS_SKIP_SMUDGE: "1"
+  image: gitea.bitpowder.eu/builder/rust-stable-amd64:main
+  script:
+    - cargo install energy-bench
+    - cargo build --release --package stump_core --bin library_scan_job_bench
+    - rm -f library_scan_job_bench.db
+    - energy-bench --warmup-runs 3 --benchmark-runs 10 --benchmark-name "stump_library_scan_job_bench" -- ./target/release/library_scan_job_bench benchmark-library library_scan_job_bench.db
+  artifacts:
+    paths:
+      - energy-bench/*.csv
+    expire_in: 1 day

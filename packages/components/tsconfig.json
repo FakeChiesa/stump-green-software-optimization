@@ -1,0 +1,15 @@
+{
+	"extends": "../../tsconfig.options.json",
+	"references": [],
+	"compilerOptions": {
+		"composite": true,
+		"skipLibCheck": true,
+		"emitDeclarationOnly": true,
+		"outDir": "dist",
+		"jsx": "react-jsx",
+		"esModuleInterop": true,
+		"module": "es2022",
+		"moduleResolution": "Node"
+	},
+	"include": ["src", "tailwind.config.ts", "tailwind/**/*", "themes/**/*"]
+}

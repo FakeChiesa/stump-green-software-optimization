@@ -1,0 +1,22 @@
+name: Compile Web Application
+description: Compile stump web
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout project
+      uses: actions/checkout@v6
+
+    - name: Setup Node and Yarn
+      uses: ./.github/actions/setup-yarn
+
+    - name: Build app
+      shell: bash
+      run: yarn build
+      working-directory: apps/web
+
+    - name: Upload bundle
+      uses: ./.github/actions/upload-artifact
+      with:
+        upload-name: webapp
+        upload-path: apps/web/dist

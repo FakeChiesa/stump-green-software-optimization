@@ -1,0 +1,17 @@
+name: 'Stump Nix CI'
+
+on:
+  push:
+    paths:
+      - flake.nix
+      - flake.lock
+      - .github/workflows/build_nix.yml
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: cachix/install-nix-action@v31
+      - name: test
+        run: nix develop --command "pkg-config" "--libs" "--cflags" "gdk-3.0" "gdk-3.0 >= 3.22"

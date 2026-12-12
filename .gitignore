@@ -30,6 +30,7 @@ tmp/
 umd/
 node_modules/
 target/
+/benchmark-library/
 .next
 .netlify
 .vercel
@@ -48,7 +49,6 @@ venv/
 .env
 .env.*
 docker-compose.yaml
-benchmark-library/
 
 core/integration-tests/.*
 core/integration-tests/*libraries*

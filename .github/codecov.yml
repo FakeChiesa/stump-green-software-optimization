@@ -1,0 +1,11 @@
+coverage:
+  status:
+    project:
+      default:
+        target: 10%
+    patch:
+      default:
+        target: 0%
+ignore:
+  - 'crates/cli'
+  - 'apps/desktop'
